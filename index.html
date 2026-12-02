@@ -2,9 +2,9 @@
 <html lang="en" data-mode="dark" data-theme="gold" data-font="esports">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>EXECUTORS JR — Official Guild Website</title>
-  <meta name="description" content="Official Website of EXECUTORS JR Free Fire Esports Guild Sri Lanka. Guild War Heroes, Match Schedules, Results, BENA TOPUP STORE & Designs." />
+  <meta name="description" content="Official Website of EXECUTORS JR Free Fire Esports Guild Sri Lanka. Guild War Heroes, Match Schedules, Results, Bena x Chala Top-Up Store & Designs." />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.json" />
@@ -17,8 +17,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&family=Orbitron:wght@600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/bena-store.css" />
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
   <!-- Lightweight Render-style Ambient Background (Auto-throttled & toggleable in Settings) -->
@@ -284,7 +282,7 @@
           <button class="tab-btn" data-tab="schedules">MATCH SCHEDULES</button>
           <button class="tab-btn" data-tab="results">MATCH RESULTS</button>
           <button class="tab-btn" data-tab="rules">JOIN &amp; RULES</button>
-          <button class="tab-btn tab-store" data-tab="topup">💎 BENA TOPUP STORE</button>
+          <button class="tab-btn tab-store" data-tab="topup">💎 BENA X CHALA TOPUP STORE</button>
           <button class="tab-btn tab-designs" data-tab="designs">🎨 Our Designs</button>
         </div>
       </nav>
@@ -390,8 +388,6 @@
           <p class="setting-desc">Paste your Google Apps Script Web App URL (from <code>google-apps-script/Code.gs</code>) or Python Render API URL so every edit updates live for all Members.</p>
           <label class="form-label" for="cloud-endpoint-input">Google Sheet / Backend API URL</label>
           <input type="url" id="cloud-endpoint-input" class="premium-input" placeholder="https://script.google.com/macros/s/.../exec" />
-          <label class="form-label" for="google-client-id-input" style="margin-top:8px;">Google OAuth Client ID (Bena Store Sign-In)</label>
-          <input type="text" id="google-client-id-input" class="premium-input" placeholder="xxxx.apps.googleusercontent.com (Optional)" />
           <div class="sync-btn-row">
             <button type="button" class="btn-small primary" id="btn-save-endpoint">Save &amp; Sync</button>
             <button type="button" class="btn-small" id="btn-push-all">Push Local Data to Sheet</button>
@@ -424,7 +420,7 @@
   <div id="cart-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
     <div class="modal-card glass-card">
       <div class="modal-header">
-        <h3 id="cart-modal-title">💎 Order Summary — BENA TOPUP STORE</h3>
+        <h3 id="cart-modal-title">💎 Order Summary — Bena x Chala Store</h3>
         <button class="modal-close" data-close-modal="cart-modal" aria-label="Close">✕</button>
       </div>
       <div class="modal-body" id="cart-modal-body">
@@ -449,7 +445,6 @@
   <script src="js/default-data.js"></script>
   <script src="js/sync-engine.js"></script>
   <script src="js/bg-effects.js"></script>
-  <script src="js/bena-store.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

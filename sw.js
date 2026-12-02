@@ -1,37 +1,23 @@
 /**
- * EXECUTORS JR — PWA Service Worker (v3)
- * Caches core app shell & Bena Topup Store icons for fast loading & PWABuilder installability
- * while keeping Google Sheets, Google Auth & Free Fire Verify APIs strictly network-only.
+ * EXECUTORS JR — PWA Service Worker
+ * Caches core app shell for fast loading & installability while keeping
+ * Google Sheets / Backend API requests strictly network-first for live sync.
  */
 
-const CACHE_NAME = "exjr-pwa-v3";
+const CACHE_NAME = "exjr-pwa-v1";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./css/styles.css",
-  "./css/bena-store.css",
   "./js/default-data.js",
   "./js/sync-engine.js",
   "./js/bg-effects.js",
-  "./js/bena-store.js",
   "./js/app.js",
   "./assets/logo.jpg",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
-  "./assets/apple-touch-icon.png",
-  "./assets/store/diamonds.png",
-  "./assets/store/weekly-lite.png",
-  "./assets/store/weekly.png",
-  "./assets/store/weekly-max.png",
-  "./assets/store/monthly.png",
-  "./assets/store/vip-max.png",
-  "./assets/store/levelup-6.png",
-  "./assets/store/levelup-10.png",
-  "./assets/store/levelup-15.png",
-  "./assets/store/levelup-20.png",
-  "./assets/store/levelup-25.png",
-  "./assets/store/levelup-30.png"
+  "./assets/apple-touch-icon.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -54,15 +40,8 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(req.url);
 
-  // Never cache Google Apps Script, Google OAuth, Free Fire Verify APIs, or /api/ calls
-  if (
-    url.hostname.includes("script.google.com") ||
-    url.hostname.includes("script.googleusercontent.com") ||
-    url.hostname.includes("accounts.google.com") ||
-    url.hostname.includes("onrender.com") ||
-    url.hostname.includes("vercel.app") ||
-    url.pathname.includes("/api/")
-  ) {
+  // Never cache Google Apps Script or /api/ calls — always fetch live data
+  if (url.hostname.includes("script.google.com") || url.pathname.includes("/api/")) {
     event.respondWith(fetch(req));
     return;
   }
@@ -78,6 +57,6 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req).then((cached) => cached || caches.match("./index.html")))
+      .catch(() => caches.match(req))
   );
 });
