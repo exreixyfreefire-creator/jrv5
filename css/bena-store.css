@@ -1,0 +1,1491 @@
+/* ==========================================================================
+   BENA TOPUP STORE — Crisp White Light UI (Nova-Inspired) + Winter Snowfall
+   Strictly scoped to .bena-store-root & .bena-modal-overlay so the other
+   7 EXECUTORS JR tabs remain 100% untouched!
+   ========================================================================== */
+
+.bena-store-root {
+  position: relative;
+  background: #f4f7fb;
+  color: #0f172a;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  font-family: "Inter", "Outfit", "Noto Sans Sinhala", sans-serif;
+  max-width: 960px;
+  margin: 0 auto;
+  isolation: isolate;
+}
+
+.bena-store-root * {
+  box-sizing: border-box;
+}
+
+/* Winter Snowfall Canvas Overlay */
+#bena-snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+  transition: opacity 0.35s ease;
+}
+
+.bena-store-root.snow-off #bena-snow-canvas {
+  opacity: 0;
+}
+
+/* Store Sticky Header Bar */
+.bena-topbar {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: linear-gradient(180deg, #e8f0fe 0%, #ffffff 100%);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.bena-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bena-brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #0f172a;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+}
+
+.bena-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.bena-brand-title {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #0f172a;
+}
+
+.bena-brand-sub {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #475569;
+  text-transform: uppercase;
+}
+
+.bena-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bena-snow-btn,
+.bena-menu-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #dbe4f0;
+  background: #ffffff;
+  color: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+  font-size: 1.15rem;
+}
+
+.bena-snow-btn:hover,
+.bena-menu-btn:hover {
+  transform: translateY(-1px);
+  background: #eff6ff;
+}
+
+.bena-snow-btn.active {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.bena-menu-btn {
+  color: #334155;
+  border-radius: 12px;
+}
+
+.bena-user-pill-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px 5px 5px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #dbe4f0;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  transition: background 0.18s ease;
+}
+
+.bena-user-pill-mini:hover {
+  background: #eff6ff;
+}
+
+.bena-avatar-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #4f46e5;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Slide-down Menu Drawer (Matching Nova IMG_5464) */
+.bena-menu-drawer {
+  position: relative;
+  z-index: 28;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 16px 20px 18px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+  animation: benaSlideDown 0.22s ease;
+}
+
+.bena-menu-drawer.hidden {
+  display: none;
+}
+
+@keyframes benaSlideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bena-drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.bena-drawer-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: #1e293b;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.bena-drawer-item:hover {
+  background: #f1f5f9;
+}
+
+.bena-drawer-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bena-drawer-badge {
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.bena-drawer-account-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.bena-drawer-user-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bena-drawer-user-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.bena-drawer-user-name {
+  font-weight: 800;
+  color: #0f172a;
+  font-size: 0.95rem;
+}
+
+.bena-drawer-user-email {
+  font-size: 0.76rem;
+  color: #64748b;
+}
+
+.bena-auth-btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Store Main Inner Container */
+.bena-inner {
+  padding: 16px 14px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .bena-inner {
+    padding: 20px 24px 34px;
+  }
+}
+
+/* Elder Admin Bar inside Bena Store */
+.bena-elder-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #eff6ff;
+  border: 1.5px dashed #3b82f6;
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+
+.bena-elder-bar-text {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #1e40af;
+}
+
+.bena-elder-add-btn {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.bena-elder-add-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* Hero Banner (Matching Nova IMG_5456) */
+.bena-hero {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 36px 20px;
+  text-align: center;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 22% 20%, rgba(220, 38, 38, 0.35), transparent 48%),
+    radial-gradient(circle at 80% 30%, rgba(37, 99, 235, 0.38), transparent 52%),
+    linear-gradient(135deg, #0b1120 0%, #172033 52%, #090d16 100%);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2);
+}
+
+.bena-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/logo.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.18;
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.bena-hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.bena-instant-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.bena-hero-title {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: clamp(1.45rem, 4.5vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.18;
+  color: #ffffff;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.bena-hero-sub {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+/* Google Account Prompt Strip (when not signed in) */
+.bena-account-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-radius: 16px;
+  padding: 12px 16px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.bena-account-strip-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+  color: #334155;
+}
+
+.bena-account-strip-left strong {
+  color: #0f172a;
+}
+
+.bena-btn-google {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.bena-btn-google:hover {
+  background: #f8fafc;
+  transform: translateY(-1px);
+}
+
+.bena-btn-blue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.bena-btn-blue:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.bena-btn-blue:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.bena-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.bena-btn-outline:hover {
+  background: #f1f5f9;
+}
+
+/* White Step Cards (Step 1 & Step 2) */
+.bena-step-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 20px 16px;
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
+}
+
+@media (min-width: 640px) {
+  .bena-step-card {
+    padding: 24px 22px;
+  }
+}
+
+.bena-step-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.bena-step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
+}
+
+.bena-step-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bena-step-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.bena-step-underline {
+  width: 72px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+/* Step 1: Player ID Input + Recent 3 Dropdown + Paste Button */
+.bena-uid-box-shell {
+  position: relative;
+}
+
+.bena-uid-input-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 6px 8px 6px 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bena-uid-input-row:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.bena-uid-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #0f172a;
+  padding: 8px 4px 8px 0;
+}
+
+.bena-uid-input::placeholder {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.bena-recent-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  border: 1px solid #dbeafe;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.bena-recent-pill-btn:hover {
+  background: #dbeafe;
+}
+
+.bena-recent-count {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bena-paste-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.bena-paste-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.bena-verify-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px 16px;
+  font-size: 1rem;
+  border-radius: 14px;
+}
+
+/* Recent 3 Player IDs Popover ("TAP TO REUSE" - Matching GEM_PHOTO_576339E3) */
+.bena-recent-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  max-width: 340px;
+  z-index: 35;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.16);
+  animation: benaSlideDown 0.18s ease;
+}
+
+.bena-recent-popover.hidden {
+  display: none;
+}
+
+.bena-recent-pop-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  text-transform: uppercase;
+  padding: 2px 6px 8px;
+}
+
+.bena-recent-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.bena-recent-item:hover {
+  background: #f1f5f9;
+}
+
+.bena-recent-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.bena-recent-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bena-recent-ign {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bena-recent-uid {
+  font-size: 0.78rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.bena-recent-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.bena-recent-copy-btn,
+.bena-recent-del-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.bena-recent-copy-btn:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.bena-recent-del-btn:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* Green VERIFIED Card (Matching GEM_PHOTO_82629807) */
+.bena-verified-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  border: 1.5px solid #34d399;
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+
+.bena-verified-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.bena-verified-check {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #059669;
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+}
+
+.bena-verified-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #047857;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+
+.bena-verified-ign {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #064e3b;
+  word-break: break-word;
+}
+
+.bena-verified-id {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #065f46;
+}
+
+.bena-change-id-btn {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid #10b981;
+  background: #ffffff;
+  color: #047857;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.bena-change-id-btn:hover {
+  background: #ecfdf5;
+}
+
+/* Step 2: Category Filter Pills & 2-Column Package Grid */
+.bena-sub-hint {
+  margin: 0 0 12px;
+  font-size: 0.86rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.bena-cat-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+  scrollbar-width: none;
+}
+
+.bena-cat-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.bena-cat-pill {
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.bena-cat-pill.active {
+  background: #ffffff;
+  color: #2563eb;
+  border-color: #93c5fd;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.14);
+}
+
+.bena-section-divider {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #475569;
+  margin: 18px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bena-section-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.bena-pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .bena-pkg-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* Package Card (Matching Nova IMG_5457 / IMG_5460 / IMG_5461) */
+.bena-pkg-card {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid #e6ecf5;
+  border-radius: 18px;
+  padding: 14px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, opacity 0.45s ease;
+}
+
+/* Scroll Reveal Animation */
+.bena-pkg-card.bena-reveal {
+  opacity: 0;
+  transform: translateY(24px) scale(0.96);
+}
+
+.bena-pkg-card.bena-reveal.bena-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.bena-pkg-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.12);
+  border-color: #bfdbfe;
+}
+
+.bena-pkg-card.selected {
+  border-color: #2563eb;
+  background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.16);
+}
+
+.bena-info-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  font-style: italic;
+  font-family: Georgia, serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+  z-index: 3;
+}
+
+.bena-pkg-img-wrap {
+  width: 100%;
+  height: 82px;
+  border-radius: 12px;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.bena-pkg-img {
+  max-width: 100%;
+  max-height: 70px;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.bena-pkg-card:hover .bena-pkg-img {
+  transform: scale(1.06);
+}
+
+.bena-pkg-name {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+  min-height: 2.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bena-pkg-price {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #2563eb;
+  letter-spacing: -0.01em;
+}
+
+/* Quantity Stepper (Matching Nova - 0 +) */
+.bena-qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.bena-qty-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.bena-qty-btn.minus {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #ef4444;
+}
+
+.bena-qty-btn.minus:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.bena-qty-btn.plus {
+  border: none;
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+}
+
+.bena-qty-btn.plus:hover {
+  background: #1d4ed8;
+  transform: scale(1.05);
+}
+
+.bena-qty-val {
+  min-width: 22px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* Verify ID first locked pill (Matching Nova IMG_5461) */
+.bena-verify-first-btn {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.bena-verify-first-btn:hover {
+  background: #eff6ff;
+  color: #2563eb;
+  border-color: #bfdbfe;
+}
+
+/* Elder Package Edit/Delete Row */
+.bena-pkg-admin-row {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  justify-content: center;
+  padding-top: 6px;
+  margin-top: 2px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.bena-pkg-admin-btn {
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bena-pkg-admin-btn.edit:hover {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.bena-pkg-admin-btn.del:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* How It Works Accordion (Matching Nova IMG_5462) */
+.bena-accordion-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.bena-accordion-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border: none;
+  background: #ffffff;
+  cursor: pointer;
+  text-align: left;
+}
+
+.bena-accordion-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bena-help-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bena-accordion-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.bena-accordion-sub {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.bena-accordion-body {
+  padding: 0 18px 16px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.bena-accordion-body.hidden {
+  display: none;
+}
+
+.bena-steps-list {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.86rem;
+  color: #334155;
+  line-height: 1.45;
+}
+
+/* 100% Secure Payments Card (Matching Nova IMG_5462) */
+.bena-secure-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.bena-secure-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #a7f3d0;
+  color: #065f46;
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.bena-secure-sub {
+  margin: 0 0 14px;
+  font-size: 0.86rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.bena-pay-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.bena-pay-chip {
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+/* Bena Store Modals (Verified Popup, Google Auth Modal, Order History Modal) */
+.bena-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.bena-modal-overlay.hidden {
+  display: none;
+}
+
+.bena-modal-box {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 22px;
+  padding: 24px 20px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+  max-height: 88vh;
+  overflow-y: auto;
+  position: relative;
+  font-family: "Inter", "Outfit", "Noto Sans Sinhala", sans-serif;
+}
+
+.bena-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Account Verified SweetAlert-style Popup (Matching GEM_PHOTO_82629807) */
+.bena-verified-popup {
+  text-align: center;
+  padding: 28px 22px;
+}
+
+.bena-big-check-ring {
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  border: 4px solid #dcfce7;
+  background: #f0fdf4;
+  color: #22c55e;
+  font-size: 2.5rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: benaPopIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes benaPopIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.bena-verified-popup h3 {
+  margin: 0 0 10px;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #334155;
+}
+
+.bena-verified-popup-ign {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.bena-verified-popup-uid {
+  font-size: 0.94rem;
+  color: #64748b;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+/* Auth Modal Tabs & Alert */
+.bena-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #f1f5f9;
+  padding: 5px;
+  border-radius: 12px;
+  margin: 12px 0 16px;
+}
+
+.bena-auth-tab {
+  padding: 9px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.bena-auth-tab.active {
+  background: #ffffff;
+  color: #2563eb;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.bena-auth-alert {
+  padding: 11px 13px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bena-auth-alert.warn {
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+}
+
+.bena-auth-alert.error {
+  background: #fee2e2;
+  border: 1px solid #ef4444;
+  color: #991b1b;
+}
+
+.bena-auth-alert.info {
+  background: #eff6ff;
+  border: 1px solid #93c5fd;
+  color: #1e40af;
+}
+
+.bena-field-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 5px;
+}
+
+.bena-text-input {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.bena-text-input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.bena-gsi-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 14px;
+  min-height: 44px;
+}
+
+.bena-divider-or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #94a3b8;
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin: 10px 0 14px;
+}
+
+.bena-divider-or::before,
+.bena-divider-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+/* Order History Cards */
+.bena-order-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: #f8fafc;
+  margin-bottom: 10px;
+}
+
+.bena-order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.bena-order-id {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #2563eb;
+}
+
+.bena-order-date {
+  font-size: 0.74rem;
+  color: #64748b;
+}
+
+.bena-order-player {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.bena-order-items {
+  font-size: 0.8rem;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.bena-order-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #0f172a;
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 6px;
+}
+
+.bena-status-chip {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* Reduced motion override */
+body.reduce-animations .bena-pkg-card.bena-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+body.reduce-animations #bena-snow-canvas {
+  display: none !important;
+}

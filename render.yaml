@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: executors-jr-official
+    runtime: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: gunicorn backend.server:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: EXJR_ELDER_PASSWORD
+        value: EXJR2026
